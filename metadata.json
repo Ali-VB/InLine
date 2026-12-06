@@ -1,0 +1,6 @@
+{
+  "name": "InLine | read philosophy and more",
+  "description": "InLine | read philosophy and more",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
