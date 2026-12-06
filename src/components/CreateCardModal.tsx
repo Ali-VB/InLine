@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { X, Plus, Sparkles } from 'lucide-react';
+import { X, Plus, BookmarkCheck } from 'lucide-react';
 import { CardType, Book, Chapter } from '../types';
 
 interface CreateCardModalProps {
@@ -80,7 +80,7 @@ export const CreateCardModal: React.FC<CreateCardModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-950/60 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 backdrop-blur-[2px]"
       onClick={onClose}
     >
       <div
@@ -88,22 +88,20 @@ export const CreateCardModal: React.FC<CreateCardModalProps> = ({
         aria-modal="true"
         aria-labelledby="create-card-title"
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-xl flex flex-col bg-[#FBF9F5] dark:bg-[#0F172A] border border-stone-200 dark:border-stone-800 rounded-2xl shadow-2xl overflow-hidden overscroll-contain"
+        className="relative w-full max-w-xl flex flex-col bg-[#F9F8F6] dark:bg-[#141311] border border-[#D4CFC5] dark:border-[#2C2A26] rounded-lg shadow-xl overflow-hidden overscroll-contain"
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-stone-200 dark:border-stone-800 bg-white/50 dark:bg-stone-900/50">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#E3DFD7] dark:border-[#2C2A26] bg-[#F3F1EC] dark:bg-[#181715]">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-lg bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-400">
-              <Plus className="w-4 h-4" aria-hidden="true" />
-            </div>
+            <Plus className="w-4 h-4 text-[#1E3A5F] dark:text-[#7FA8D6] shrink-0" aria-hidden="true" />
             <div>
               <h2
                 id="create-card-title"
-                className="text-sm font-serif font-bold text-stone-900 dark:text-stone-100"
+                className="text-sm font-serif font-semibold text-[#171717] dark:text-[#EDEAE2]"
               >
                 Annotate &amp; Create Study Card
               </h2>
-              <p className="text-xs text-stone-500">
+              <p className="text-xs text-[#5C5852] dark:text-[#9E998E]">
                 {currentBook.authorEn} · Part {currentPage}
               </p>
             </div>
@@ -112,9 +110,9 @@ export const CreateCardModal: React.FC<CreateCardModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close study card dialog"
-            className="p-1.5 rounded-lg text-stone-500 hover:text-stone-800 dark:hover:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600"
+            className="p-1.5 rounded text-[#5C5852] dark:text-[#9E998E] hover:text-[#171717] dark:hover:text-[#EDEAE2] hover:bg-[#E3DFD7]/50 dark:hover:bg-[#2C2A26] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F]"
           >
-            <X className="w-5 h-5" aria-hidden="true" />
+            <X className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
 
@@ -122,7 +120,7 @@ export const CreateCardModal: React.FC<CreateCardModalProps> = ({
         <form onSubmit={handleSubmit} className="p-6 space-y-4 overflow-y-auto max-h-[80vh] overscroll-contain">
           {/* Card Type Selector */}
           <div className="space-y-1.5">
-            <span className="text-xs font-semibold text-stone-600 dark:text-stone-400 block">
+            <span className="text-xs font-semibold text-[#5C5852] dark:text-[#9E998E] block">
               Category of Annotation
             </span>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -136,14 +134,14 @@ export const CreateCardModal: React.FC<CreateCardModalProps> = ({
                   key={item.id}
                   type="button"
                   onClick={() => setType(item.id as CardType)}
-                  className={`p-2 rounded-lg border text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600 ${
+                  className={`p-2 rounded-md border text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F] ${
                     type === item.id
-                      ? 'border-amber-700 bg-amber-50 text-amber-900 dark:border-amber-500 dark:bg-amber-950/40 dark:text-amber-200 font-semibold'
-                      : 'border-stone-200 dark:border-stone-800 text-stone-600 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-900'
+                      ? 'border-[#1E3A5F] bg-[#1E3A5F]/[0.07] text-[#1E3A5F] dark:border-[#7FA8D6] dark:bg-[#7FA8D6]/15 dark:text-[#7FA8D6] font-semibold'
+                      : 'border-[#D4CFC5] dark:border-[#2C2A26] bg-white dark:bg-[#1A1917] text-[#5C5852] dark:text-[#C5C0B6] hover:bg-[#F3F1EC] dark:hover:bg-[#24221E]'
                   }`}
                 >
                   <div className="text-xs">{item.label}</div>
-                  <div className="text-[10px] font-persian text-stone-400 dark:text-stone-500">
+                  <div className="text-[10px] font-persian text-[#78736A] dark:text-[#9E998E]">
                     {item.sub}
                   </div>
                 </button>
@@ -153,7 +151,7 @@ export const CreateCardModal: React.FC<CreateCardModalProps> = ({
 
           {/* Title */}
           <div className="space-y-1">
-            <label htmlFor="card-title" className="text-xs font-semibold text-stone-600 dark:text-stone-400 block">
+            <label htmlFor="card-title" className="text-xs font-semibold text-[#5C5852] dark:text-[#9E998E] block">
               Card Title / Concept Name
             </label>
             <input
@@ -165,13 +163,13 @@ export const CreateCardModal: React.FC<CreateCardModalProps> = ({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g., Kant’s Refutation of Relational Space…"
-              className="w-full px-3 py-2 text-xs rounded-lg border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-600"
+              className="w-full px-3 py-2 text-xs rounded-md border border-[#D4CFC5] dark:border-[#2C2A26] bg-white dark:bg-[#1A1917] text-[#171717] dark:text-[#EDEAE2] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F]"
             />
           </div>
 
           {/* English Quote */}
           <div className="space-y-1">
-            <label htmlFor="card-english-quote" className="text-xs font-semibold text-stone-600 dark:text-stone-400 block">
+            <label htmlFor="card-english-quote" className="text-xs font-semibold text-[#5C5852] dark:text-[#9E998E] block">
               English Source Quote
             </label>
             <textarea
@@ -181,13 +179,13 @@ export const CreateCardModal: React.FC<CreateCardModalProps> = ({
               value={englishQuote}
               onChange={(e) => setEnglishQuote(e.target.value)}
               placeholder="English quotation…"
-              className="w-full px-3 py-2 text-xs font-serif rounded-lg border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-600"
+              className="w-full px-3 py-2 text-xs font-serif rounded-md border border-[#D4CFC5] dark:border-[#2C2A26] bg-white dark:bg-[#1A1917] text-[#171717] dark:text-[#EDEAE2] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F]"
             />
           </div>
 
           {/* Persian Quote */}
           <div className="space-y-1">
-            <label htmlFor="card-persian-quote" className="text-xs font-semibold text-stone-600 dark:text-stone-400 block">
+            <label htmlFor="card-persian-quote" className="text-xs font-semibold text-[#5C5852] dark:text-[#9E998E] block">
               Persian Parallel Translation
             </label>
             <textarea
@@ -198,13 +196,13 @@ export const CreateCardModal: React.FC<CreateCardModalProps> = ({
               value={persianQuote}
               onChange={(e) => setPersianQuote(e.target.value)}
               placeholder="ترجمه موازی فارسی…"
-              className="w-full px-3 py-2 text-xs font-persian rounded-lg border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-600"
+              className="w-full px-3 py-2 text-xs font-persian rounded-md border border-[#D4CFC5] dark:border-[#2C2A26] bg-white dark:bg-[#1A1917] text-[#171717] dark:text-[#EDEAE2] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F]"
             />
           </div>
 
           {/* Student Commentary */}
           <div className="space-y-1">
-            <label htmlFor="card-commentary" className="text-xs font-semibold text-stone-600 dark:text-stone-400 block">
+            <label htmlFor="card-commentary" className="text-xs font-semibold text-[#5C5852] dark:text-[#9E998E] block">
               Personal Commentary &amp; Study Notes (English or Persian)
             </label>
             <textarea
@@ -214,27 +212,27 @@ export const CreateCardModal: React.FC<CreateCardModalProps> = ({
               value={commentary}
               onChange={(e) => setCommentary(e.target.value)}
               placeholder="What makes this argument crucial? What counter-premise would an empiricist raise?…"
-              className="w-full px-3 py-2 text-xs rounded-lg border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-600"
+              className="w-full px-3 py-2 text-xs rounded-md border border-[#D4CFC5] dark:border-[#2C2A26] bg-white dark:bg-[#1A1917] text-[#171717] dark:text-[#EDEAE2] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F]"
             />
           </div>
 
           {/* Tags */}
           <div className="space-y-1.5">
-            <label htmlFor="card-tag-input" className="text-xs font-semibold text-stone-600 dark:text-stone-400 block">
+            <label htmlFor="card-tag-input" className="text-xs font-semibold text-[#5C5852] dark:text-[#9E998E] block">
               Study Tags
             </label>
             <div className="flex flex-wrap gap-1.5 mb-2">
               {tags.map((t) => (
                 <span
                   key={t}
-                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] bg-stone-200 dark:bg-stone-800 text-stone-700 dark:text-stone-300 font-mono"
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] bg-[#F3F1EC] dark:bg-[#24221E] border border-[#E3DFD7] dark:border-[#2C2A26] text-[#5C5852] dark:text-[#C5C0B6] font-mono"
                 >
                   #{t}
                   <button
                     type="button"
                     onClick={() => handleRemoveTag(t)}
                     aria-label={`Remove tag ${t}`}
-                    className="hover:text-red-500 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600"
+                    className="hover:text-[#8B2635] dark:hover:text-[#D48B8B] rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F]"
                   >
                     ×
                   </button>
@@ -256,12 +254,12 @@ export const CreateCardModal: React.FC<CreateCardModalProps> = ({
                   }
                 }}
                 placeholder="Add tag and press Enter…"
-                className="flex-1 px-3 py-1.5 text-xs rounded-lg border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-600"
+                className="flex-1 px-3 py-1.5 text-xs rounded-md border border-[#D4CFC5] dark:border-[#2C2A26] bg-white dark:bg-[#1A1917] text-[#171717] dark:text-[#EDEAE2] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F]"
               />
               <button
                 type="button"
                 onClick={handleAddTag}
-                className="px-3 py-1.5 text-xs font-medium border border-stone-200 dark:border-stone-800 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600"
+                className="px-3 py-1.5 text-xs font-medium border border-[#D4CFC5] dark:border-[#2C2A26] bg-white dark:bg-[#1A1917] rounded-md hover:bg-[#F3F1EC] dark:hover:bg-[#2C2A26] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F]"
               >
                 Add
               </button>
@@ -269,19 +267,19 @@ export const CreateCardModal: React.FC<CreateCardModalProps> = ({
           </div>
 
           {/* Action Buttons */}
-          <div className="pt-3 border-t border-stone-200 dark:border-stone-800 flex items-center justify-end gap-2">
+          <div className="pt-3 border-t border-[#E3DFD7] dark:border-[#2C2A26] flex items-center justify-end gap-2">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-xs font-medium text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600"
+              className="px-4 py-2 text-xs font-medium text-[#5C5852] dark:text-[#9E998E] hover:text-[#171717] dark:hover:text-[#EDEAE2] rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F]"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-stone-900 hover:bg-stone-800 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-white rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600"
+              className="flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-white bg-[#1E3A5F] hover:bg-[#162C49] dark:bg-[#7FA8D6] dark:text-[#111110] dark:hover:bg-[#93B8E0] rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F]"
             >
-              <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+              <BookmarkCheck className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Save Study Card</span>
             </button>
           </div>

@@ -84,7 +84,7 @@ export default function App() {
     document.documentElement.style.colorScheme = isDarkMode ? 'dark' : 'light';
     const themeMeta = document.querySelector('meta[name="theme-color"]');
     if (themeMeta) {
-      themeMeta.setAttribute('content', isDarkMode ? '#0F172A' : '#FBF9F5');
+      themeMeta.setAttribute('content', isDarkMode ? '#111110' : '#F9F8F6');
     }
     if (isDarkMode) {
       document.documentElement.classList.add('dark');
@@ -1373,10 +1373,10 @@ export default function App() {
   const canUndoToc = tocUndoStack.some((item) => item.bookId === currentBook.id);
 
   return (
-    <div className="min-h-full flex flex-col bg-[#FBF9F5] text-stone-900 dark:bg-[#0F172A] dark:text-stone-100 transition-colors">
+    <div className="min-h-full flex flex-col bg-[#F9F8F6] text-[#171717] dark:bg-[#111110] dark:text-[#EDEAE2] transition-colors">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-1.5 focus:rounded-lg focus:bg-stone-900 focus:text-white dark:focus:bg-stone-100 dark:focus:text-stone-900 text-xs font-semibold"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-1.5 focus:rounded focus:bg-[#171717] focus:text-[#F9F8F6] dark:focus:bg-[#EDEAE2] dark:focus:text-[#111110] text-xs font-medium"
       >
         Skip to reading content
       </a>

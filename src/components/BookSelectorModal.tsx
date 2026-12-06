@@ -43,7 +43,7 @@ export const BookSelectorModal: React.FC<BookSelectorModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-950/60 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 backdrop-blur-[2px]"
       onClick={onClose}
     >
       <div
@@ -51,22 +51,20 @@ export const BookSelectorModal: React.FC<BookSelectorModalProps> = ({
         aria-modal="true"
         aria-labelledby="library-modal-title"
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-2xl max-h-[85vh] flex flex-col bg-[#FBF9F5] dark:bg-[#0F172A] border border-stone-200 dark:border-stone-800 rounded-2xl shadow-2xl overflow-hidden overscroll-contain"
+        className="relative w-full max-w-2xl max-h-[85vh] flex flex-col bg-[#F9F8F6] dark:bg-[#141311] border border-[#D4CFC5] dark:border-[#2C2A26] rounded-lg shadow-xl overflow-hidden overscroll-contain"
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-stone-200 dark:border-stone-800 bg-white/50 dark:bg-stone-900/50">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#E3DFD7] dark:border-[#2C2A26] bg-[#F3F1EC] dark:bg-[#181715]">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-lg bg-stone-900 text-amber-100 dark:bg-stone-100 dark:text-stone-900">
-              <BookOpen className="w-5 h-5" aria-hidden="true" />
-            </div>
+            <BookOpen className="w-5 h-5 text-[#1E3A5F] dark:text-[#7FA8D6] shrink-0" aria-hidden="true" />
             <div>
               <h2
                 id="library-modal-title"
-                className="text-base font-serif font-bold text-stone-900 dark:text-stone-100"
+                className="text-base font-serif font-semibold text-[#171717] dark:text-[#EDEAE2]"
               >
                 Philosophy Library &amp; Text Archive
               </h2>
-              <p className="text-xs text-stone-500">
+              <p className="text-xs text-[#5C5852] dark:text-[#9E998E]">
                 Select a work to read, import a new text, or remove texts you no longer need
               </p>
             </div>
@@ -75,14 +73,14 @@ export const BookSelectorModal: React.FC<BookSelectorModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close library modal"
-            className="p-1.5 rounded-lg text-stone-500 hover:text-stone-800 dark:hover:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600"
+            className="p-1.5 rounded text-[#5C5852] dark:text-[#9E998E] hover:text-[#171717] dark:hover:text-[#EDEAE2] hover:bg-[#E3DFD7]/50 dark:hover:bg-[#2C2A26] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F] dark:focus-visible:ring-[#7FA8D6]"
           >
-            <X className="w-5 h-5" aria-hidden="true" />
+            <X className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
 
         {/* Books List */}
-        <div className="flex-1 overflow-y-auto p-6 space-y-3 overscroll-contain">
+        <div className="flex-1 overflow-y-auto divide-y divide-[#E3DFD7] dark:divide-[#2C2A26] bg-white dark:bg-[#1A1917] overscroll-contain">
           {books.map((book) => {
             const isSelected = book.id === currentBookId;
             const isConfirming = confirmDeleteId === book.id;
@@ -90,60 +88,60 @@ export const BookSelectorModal: React.FC<BookSelectorModalProps> = ({
             return (
               <div
                 key={book.id}
-                className={`w-full rounded-xl border transition-colors ${
+                className={`w-full transition-colors ${
                   isSelected
-                    ? 'border-amber-600 bg-amber-50/60 dark:bg-amber-950/30 ring-1 ring-amber-600'
-                    : 'border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 hover:border-stone-400 dark:hover:border-stone-700'
+                    ? 'bg-[#1E3A5F]/[0.04] dark:bg-[#7FA8D6]/[0.07] border-l-2 border-l-[#1E3A5F] dark:border-l-[#7FA8D6]'
+                    : 'hover:bg-[#F9F8F6] dark:hover:bg-[#1E1D1A]'
                 }`}
               >
-                <div className="flex items-start gap-2 p-4">
+                <div className="flex items-start gap-3 px-6 py-4">
                   <button
                     type="button"
                     onClick={() => {
                       onSelectBook(book);
                       onClose();
                     }}
-                    className="flex-1 min-w-0 text-left rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600"
+                    className="flex-1 min-w-0 text-left rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F] dark:focus-visible:ring-[#7FA8D6]"
                   >
                     <div className="flex flex-wrap items-center gap-2 mb-1">
-                      <span className="text-xs font-mono font-semibold uppercase tracking-wider text-amber-800 dark:text-amber-400">
+                      <span className="text-[11px] font-medium uppercase tracking-wider text-[#1E3A5F] dark:text-[#7FA8D6]">
                         {book.authorEn}
                       </span>
                       {book.authorFa && (
                         <>
-                          <span className="text-stone-300 dark:text-stone-700" aria-hidden="true">·</span>
-                          <span className="text-xs text-stone-400 font-persian">
+                          <span className="text-[#D4CFC5] dark:text-[#3A3732]" aria-hidden="true">·</span>
+                          <span className="text-xs text-[#5C5852] dark:text-[#9E998E] font-persian">
                             {book.authorFa}
                           </span>
                         </>
                       )}
-                      <span className="text-stone-300 dark:text-stone-700" aria-hidden="true">·</span>
-                      <span className="text-[11px] text-stone-500 font-mono">
+                      <span className="text-[#D4CFC5] dark:text-[#3A3732]" aria-hidden="true">·</span>
+                      <span className="text-[11px] text-[#78736A] dark:text-[#9E998E] font-mono">
                         {book.era}
                       </span>
                     </div>
-                    <h3 className="font-serif font-bold text-base text-stone-900 dark:text-stone-100">
+                    <h3 className="font-serif font-semibold text-base text-[#171717] dark:text-[#EDEAE2]">
                       {book.titleEn}
                     </h3>
                     {book.titleFa && (
-                      <p className="font-persian text-xs text-stone-500 dark:text-stone-400 mt-0.5">
+                      <p className="font-persian text-xs text-[#5C5852] dark:text-[#9E998E] mt-0.5">
                         {book.titleFa}
                       </p>
                     )}
-                    <p className="text-xs text-stone-600 dark:text-stone-400 line-clamp-2 mt-2 font-serif">
+                    <p className="text-xs text-[#5C5852] dark:text-[#9E998E] line-clamp-2 mt-1.5 font-serif">
                       {book.descriptionEn}
                     </p>
                   </button>
 
                   <div className="flex items-center gap-1.5 shrink-0 pt-0.5">
                     {isSelected && (
-                      <div
-                        className="p-1 rounded-full bg-amber-600 text-white"
+                      <span
+                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-[#1E3A5F]/30 dark:border-[#7FA8D6]/35 bg-[#1E3A5F]/8 dark:bg-[#7FA8D6]/12 text-[11px] font-medium text-[#1E3A5F] dark:text-[#7FA8D6]"
                         title="Currently reading"
-                        aria-hidden="true"
                       >
-                        <Check className="w-3.5 h-3.5" />
-                      </div>
+                        <Check className="w-3 h-3" aria-hidden="true" />
+                        <span>Active</span>
+                      </span>
                     )}
                     {canDeleteBooks && !isConfirming && (
                       <button
@@ -151,7 +149,7 @@ export const BookSelectorModal: React.FC<BookSelectorModalProps> = ({
                         onClick={() => setConfirmDeleteId(book.id)}
                         title={`Delete ${book.titleEn}`}
                         aria-label={`Delete ${book.titleEn}`}
-                        className="p-1.5 rounded-lg text-stone-400 hover:text-red-700 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
+                        className="p-1.5 rounded text-[#78736A] dark:text-[#9E998E] hover:text-[#8B2635] dark:hover:text-[#D48B8B] hover:bg-[#8B2635]/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B2635]"
                       >
                         <Trash2 className="w-4 h-4" aria-hidden="true" />
                       </button>
@@ -160,15 +158,15 @@ export const BookSelectorModal: React.FC<BookSelectorModalProps> = ({
                 </div>
 
                 {canDeleteBooks && isConfirming && (
-                  <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-t border-red-200/80 dark:border-red-900/50 bg-red-50/70 dark:bg-red-950/25 rounded-b-xl text-xs">
-                    <span className="text-red-900 dark:text-red-200 font-medium">
+                  <div className="flex items-center justify-between gap-3 px-6 py-2.5 border-t border-[#8B2635]/20 dark:border-[#D48B8B]/20 bg-[#8B2635]/[0.05] dark:bg-[#D48B8B]/[0.08] text-xs">
+                    <span className="text-[#8B2635] dark:text-[#D48B8B] font-medium">
                       Remove this book from your library?
                     </span>
                     <div className="flex items-center gap-2 shrink-0">
                       <button
                         type="button"
                         onClick={() => setConfirmDeleteId(null)}
-                        className="px-2.5 py-1 rounded-md border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600"
+                        className="px-2.5 py-1 rounded border border-[#D4CFC5] dark:border-[#3A3732] bg-white dark:bg-[#1A1917] text-[#171717] dark:text-[#EDEAE2] hover:bg-[#F3F1EC] dark:hover:bg-[#2C2A26] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F]"
                       >
                         Cancel
                       </button>
@@ -178,7 +176,7 @@ export const BookSelectorModal: React.FC<BookSelectorModalProps> = ({
                           onDeleteBook!(book.id);
                           setConfirmDeleteId(null);
                         }}
-                        className="px-2.5 py-1 rounded-md bg-red-700 text-white font-semibold hover:bg-red-600 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+                        className="px-2.5 py-1 rounded bg-[#8B2635] text-white font-medium hover:bg-[#731F2C] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B2635]"
                       >
                         Delete
                       </button>
@@ -191,16 +189,16 @@ export const BookSelectorModal: React.FC<BookSelectorModalProps> = ({
         </div>
 
         {/* Footer with Importer CTA */}
-        <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-4 border-t border-stone-200 dark:border-stone-800 bg-white/50 dark:bg-stone-900/50">
+        <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-3.5 border-t border-[#E3DFD7] dark:border-[#2C2A26] bg-[#F3F1EC] dark:bg-[#181715]">
           <div className="flex items-center gap-3">
-            <span className="text-xs text-stone-500">
-              {books.length} {books.length === 1 ? 'work' : 'works'} in library
+            <span className="text-xs text-[#5C5852] dark:text-[#9E998E] font-mono tabular-nums">
+              {books.length} {books.length === 1 ? 'work' : 'works'} in archive
             </span>
             {hasHiddenStarterBooks && onRestoreStarterBooks && (
               <button
                 type="button"
                 onClick={onRestoreStarterBooks}
-                className="inline-flex items-center gap-1 text-xs font-medium text-amber-800 dark:text-amber-400 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600 rounded"
+                className="inline-flex items-center gap-1 text-xs font-medium text-[#1E3A5F] dark:text-[#7FA8D6] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F] rounded"
               >
                 <RotateCcw className="w-3 h-3" aria-hidden="true" />
                 <span>Restore starter books</span>
@@ -213,9 +211,9 @@ export const BookSelectorModal: React.FC<BookSelectorModalProps> = ({
               onClose();
               onOpenImporter();
             }}
-            className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-stone-900 dark:text-stone-100 bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600"
+            className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-white bg-[#1E3A5F] hover:bg-[#162C49] dark:bg-[#7FA8D6] dark:text-[#111110] dark:hover:bg-[#93B8E0] rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F] dark:focus-visible:ring-[#7FA8D6]"
           >
-            <PlusCircle className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400" aria-hidden="true" />
+            <PlusCircle className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Import Custom Text</span>
           </button>
         </div>

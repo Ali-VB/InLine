@@ -33,7 +33,6 @@ export const CustomTextImporter: React.FC<CustomTextImporterProps> = ({
   const [isParsing, setIsParsing] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  // Paste mode inputs
   const [pasteTitle, setPasteTitle] = useState('');
   const [pasteAuthor, setPasteAuthor] = useState('');
   const [pasteText, setPasteText] = useState('');
@@ -164,7 +163,7 @@ export const CustomTextImporter: React.FC<CustomTextImporterProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-stone-950/60 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/45 backdrop-blur-[2px]"
       onClick={onClose}
     >
       <div
@@ -172,22 +171,20 @@ export const CustomTextImporter: React.FC<CustomTextImporterProps> = ({
         aria-modal="true"
         aria-labelledby="importer-modal-title"
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-xl max-h-[90vh] flex flex-col bg-[#FBF9F5] dark:bg-[#0F172A] border border-stone-200 dark:border-stone-800 rounded-2xl shadow-2xl overflow-hidden overscroll-contain"
+        className="relative w-full max-w-xl max-h-[90vh] flex flex-col bg-[#F9F8F6] dark:bg-[#141311] border border-[#D4CFC5] dark:border-[#2C2A26] rounded-lg shadow-xl overflow-hidden overscroll-contain"
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-stone-200 dark:border-stone-800 bg-white/70 dark:bg-stone-900/70 shrink-0">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#E3DFD7] dark:border-[#2C2A26] bg-[#F3F1EC] dark:bg-[#181715] shrink-0">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="p-2 rounded-lg bg-amber-100/80 dark:bg-amber-950/60 text-amber-800 dark:text-amber-400 shrink-0">
-              <Upload className="w-4 h-4" aria-hidden="true" />
-            </div>
+            <Upload className="w-4 h-4 text-[#1E3A5F] dark:text-[#7FA8D6] shrink-0" aria-hidden="true" />
             <div className="min-w-0">
               <h2
                 id="importer-modal-title"
-                className="text-base font-serif font-bold text-stone-900 dark:text-stone-100 truncate"
+                className="text-base font-serif font-semibold text-[#171717] dark:text-[#EDEAE2] truncate"
               >
                 Upload Book or Article
               </h2>
-              <p className="text-xs text-stone-600 dark:text-stone-400 truncate">
+              <p className="text-xs text-[#5C5852] dark:text-[#9E998E] truncate">
                 Opens directly in the reader with chapters on the left for editing, merging, or removing.
               </p>
             </div>
@@ -197,9 +194,9 @@ export const CustomTextImporter: React.FC<CustomTextImporterProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close importer"
-            className="p-1.5 rounded-lg text-stone-500 hover:text-stone-800 dark:hover:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600"
+            className="p-1.5 rounded text-[#5C5852] dark:text-[#9E998E] hover:text-[#171717] dark:hover:text-[#EDEAE2] hover:bg-[#E3DFD7]/50 dark:hover:bg-[#2C2A26] transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F]"
           >
-            <X className="w-5 h-5" aria-hidden="true" />
+            <X className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
 
@@ -208,19 +205,19 @@ export const CustomTextImporter: React.FC<CustomTextImporterProps> = ({
           <div className="px-6 pt-3 shrink-0">
             <div
               role="alert"
-              className="p-3 rounded-xl border border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-950/30 flex items-center justify-between gap-3 text-xs text-red-800 dark:text-red-300"
+              className="p-3 rounded-md border border-[#8B2635]/30 dark:border-[#D48B8B]/30 bg-[#8B2635]/[0.06] dark:bg-[#D48B8B]/[0.08] flex items-center justify-between gap-3 text-xs text-[#8B2635] dark:text-[#D48B8B]"
             >
               <div className="flex items-center gap-2">
-                <AlertCircle className="w-4 h-4 shrink-0 text-red-600 dark:text-red-400" />
+                <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{errorMessage}</span>
               </div>
               <button
                 type="button"
                 onClick={() => setErrorMessage(null)}
                 aria-label="Dismiss error"
-                className="text-red-600 hover:text-red-900 dark:text-red-400 p-0.5"
+                className="hover:opacity-75 p-0.5"
               >
-                <X className="w-3.5 h-3.5" />
+                <X className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
             </div>
           </div>
@@ -229,14 +226,14 @@ export const CustomTextImporter: React.FC<CustomTextImporterProps> = ({
         {/* Body */}
         <div className="flex-1 overflow-y-auto p-6 space-y-5 overscroll-contain">
           <div className="flex items-center justify-between gap-3 flex-wrap">
-            <div className="flex flex-1 items-center gap-1 p-1 bg-stone-100 dark:bg-stone-900 rounded-lg text-xs font-medium min-w-[240px]">
+            <div className="flex flex-1 items-center gap-4 border-b border-[#E3DFD7] dark:border-[#2C2A26] text-xs font-medium min-w-[220px]">
               <button
                 type="button"
                 onClick={() => setImportMode('file')}
-                className={`flex-1 py-2 px-3 rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                className={`py-2 px-1 border-b-2 -mb-[1px] transition-colors whitespace-nowrap shrink-0 ${
                   importMode === 'file'
-                    ? 'bg-white dark:bg-stone-800 text-stone-900 dark:text-stone-100 shadow-xs'
-                    : 'text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200'
+                    ? 'border-[#1E3A5F] text-[#1E3A5F] dark:border-[#7FA8D6] dark:text-[#7FA8D6]'
+                    : 'border-transparent text-[#5C5852] dark:text-[#9E998E] hover:text-[#171717] dark:hover:text-[#EDEAE2]'
                 }`}
               >
                 Upload File
@@ -244,10 +241,10 @@ export const CustomTextImporter: React.FC<CustomTextImporterProps> = ({
               <button
                 type="button"
                 onClick={() => setImportMode('paste')}
-                className={`flex-1 py-2 px-3 rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                className={`py-2 px-1 border-b-2 -mb-[1px] transition-colors whitespace-nowrap shrink-0 ${
                   importMode === 'paste'
-                    ? 'bg-white dark:bg-stone-800 text-stone-900 dark:text-stone-100 shadow-xs'
-                    : 'text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200'
+                    ? 'border-[#1E3A5F] text-[#1E3A5F] dark:border-[#7FA8D6] dark:text-[#7FA8D6]'
+                    : 'border-transparent text-[#5C5852] dark:text-[#9E998E] hover:text-[#171717] dark:hover:text-[#EDEAE2]'
                 }`}
               >
                 Paste Text
@@ -255,19 +252,19 @@ export const CustomTextImporter: React.FC<CustomTextImporterProps> = ({
             </div>
 
             <div className="flex items-center gap-2 shrink-0">
-              <span className="text-xs text-stone-600 dark:text-stone-400 whitespace-nowrap">
+              <span className="text-xs text-[#5C5852] dark:text-[#9E998E] whitespace-nowrap">
                 Paragraphs / part:
               </span>
-              <div className="inline-flex items-center gap-0.5 p-0.5 rounded-lg bg-stone-100 dark:bg-stone-900 border border-stone-200 dark:border-stone-800">
+              <div className="inline-flex items-center gap-0.5 p-0.5 rounded-md bg-[#F3F1EC] dark:bg-[#181715] border border-[#D4CFC5] dark:border-[#2C2A26]">
                 {[2, 3, 4].map((count) => (
                   <button
                     key={count}
                     type="button"
                     onClick={() => setParagraphsPerPart(count)}
-                    className={`px-2.5 py-1 rounded-md text-xs font-medium tabular-nums whitespace-nowrap shrink-0 transition-colors ${
+                    className={`px-2.5 py-1 rounded text-xs font-medium tabular-nums whitespace-nowrap shrink-0 transition-colors ${
                       paragraphsPerPart === count
-                        ? 'bg-white dark:bg-stone-800 text-amber-900 dark:text-amber-200 font-semibold shadow-xs'
-                        : 'text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100'
+                        ? 'bg-white dark:bg-[#24221E] text-[#1E3A5F] dark:text-[#7FA8D6] font-semibold'
+                        : 'text-[#5C5852] dark:text-[#9E998E] hover:text-[#171717] dark:hover:text-[#EDEAE2]'
                     }`}
                   >
                     {count}
@@ -278,12 +275,12 @@ export const CustomTextImporter: React.FC<CustomTextImporterProps> = ({
           </div>
 
           {isParsing ? (
-            <div aria-live="polite" className="border border-stone-200 dark:border-stone-800 bg-white/70 dark:bg-stone-900/40 rounded-2xl p-12 text-center space-y-3">
-              <div className="inline-block animate-spin rounded-full h-8 w-8 border-4 border-amber-700 border-t-transparent" />
-              <p className="text-sm font-serif font-medium text-stone-800 dark:text-stone-200">
+            <div aria-live="polite" className="border border-[#E3DFD7] dark:border-[#2C2A26] bg-white dark:bg-[#1A1917] rounded-md p-12 text-center space-y-3">
+              <div className="inline-block animate-spin rounded-full h-6 w-6 border-2 border-[#1E3A5F] dark:border-[#7FA8D6] border-t-transparent" />
+              <p className="text-sm font-serif font-medium text-[#171717] dark:text-[#EDEAE2]">
                 Cleaning clutter, extracting original sections, and loading into reader…
               </p>
-              <p className="text-xs text-stone-500 dark:text-stone-400">
+              <p className="text-xs text-[#5C5852] dark:text-[#9E998E]">
                 Dividing each section into {paragraphsPerPart}-paragraph reading parts.
               </p>
             </div>
@@ -302,20 +299,20 @@ export const CustomTextImporter: React.FC<CustomTextImporterProps> = ({
                 onDragOver={(e) => e.preventDefault()}
                 onDrop={handleDrop}
                 onClick={() => fileInputRef.current?.click()}
-                className="w-full border-2 border-dashed border-stone-300 dark:border-stone-700 hover:border-amber-600 dark:hover:border-amber-500 bg-white/70 dark:bg-stone-900/40 rounded-2xl p-10 text-center cursor-pointer transition-colors space-y-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600"
+                className="w-full border border-dashed border-[#C7C1B6] dark:border-[#3A3732] hover:border-[#1E3A5F] dark:hover:border-[#7FA8D6] bg-white dark:bg-[#1A1917] rounded-md p-10 text-center cursor-pointer transition-colors space-y-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F]"
               >
-                <div className="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-400 flex items-center justify-center mx-auto border border-amber-200/70 dark:border-amber-900/50">
-                  <Upload className="w-6 h-6" aria-hidden="true" />
+                <div className="w-10 h-10 rounded-md bg-[#F3F1EC] dark:bg-[#24221E] text-[#1E3A5F] dark:text-[#7FA8D6] flex items-center justify-center mx-auto border border-[#E3DFD7] dark:border-[#2C2A26]">
+                  <Upload className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <div className="space-y-1">
-                  <h3 className="text-sm font-semibold text-stone-900 dark:text-stone-100">
+                  <h3 className="text-sm font-semibold text-[#171717] dark:text-[#EDEAE2]">
                     Drop your PDF or EPUB book here, or click to upload
                   </h3>
-                  <p className="text-xs text-stone-600 dark:text-stone-400 max-w-md mx-auto leading-relaxed">
+                  <p className="text-xs text-[#5C5852] dark:text-[#9E998E] max-w-md mx-auto leading-relaxed">
                     Automatically cleans headers, page numbers, and front/back clutter, extracts original sections in {paragraphsPerPart}-paragraph parts, and opens straight in the reading sidebar.
                   </p>
                 </div>
-                <div className="text-[11px] font-mono text-stone-500 pt-1">
+                <div className="text-[11px] font-mono text-[#78736A] dark:text-[#9E998E] pt-1">
                   PDF · EPUB · DOCX · TXT · MD
                 </div>
               </button>
@@ -331,7 +328,7 @@ export const CustomTextImporter: React.FC<CustomTextImporterProps> = ({
                   value={pasteTitle}
                   onChange={(e) => setPasteTitle(e.target.value)}
                   placeholder="Book or Article Title…"
-                  className="px-3 py-2 text-xs rounded-lg border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-600"
+                  className="px-3 py-2 text-xs rounded-md border border-[#D4CFC5] dark:border-[#2C2A26] bg-white dark:bg-[#1A1917] text-[#171717] dark:text-[#EDEAE2] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F]"
                 />
                 <input
                   type="text"
@@ -341,7 +338,7 @@ export const CustomTextImporter: React.FC<CustomTextImporterProps> = ({
                   value={pasteAuthor}
                   onChange={(e) => setPasteAuthor(e.target.value)}
                   placeholder="Author (optional)…"
-                  className="px-3 py-2 text-xs rounded-lg border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-600"
+                  className="px-3 py-2 text-xs rounded-md border border-[#D4CFC5] dark:border-[#2C2A26] bg-white dark:bg-[#1A1917] text-[#171717] dark:text-[#EDEAE2] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F]"
                 />
               </div>
               <textarea
@@ -351,13 +348,13 @@ export const CustomTextImporter: React.FC<CustomTextImporterProps> = ({
                 value={pasteText}
                 onChange={(e) => setPasteText(e.target.value)}
                 placeholder="Paste your philosophical book or article text here…"
-                className="w-full px-3.5 py-2.5 text-sm font-serif rounded-lg border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 leading-relaxed focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-600"
+                className="w-full px-3.5 py-2.5 text-sm font-serif rounded-md border border-[#D4CFC5] dark:border-[#2C2A26] bg-white dark:bg-[#1A1917] text-[#171717] dark:text-[#EDEAE2] leading-relaxed focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F]"
               />
               <button
                 type="button"
                 onClick={handlePasteSubmit}
                 disabled={!pasteText.trim() || isParsing}
-                className="w-full py-2.5 text-xs font-semibold rounded-lg bg-amber-800 text-white hover:bg-amber-700 disabled:opacity-40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600"
+                className="w-full py-2.5 text-xs font-medium rounded-md bg-[#1E3A5F] text-white hover:bg-[#162C49] dark:bg-[#7FA8D6] dark:text-[#111110] dark:hover:bg-[#93B8E0] disabled:opacity-40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F]"
               >
                 Import &amp; Open in Reader
               </button>
